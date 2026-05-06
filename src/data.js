@@ -17,28 +17,28 @@ export const shopData = {
   shopImgs: [
     {
       id: 1,
-      url:"/public/img1.webp",
+      url:"/img1.webp",
       title: "Shop Front View"
     },
     {
       id: 2,
-      url: "/public/img2.webp",
+      url: "/img2.webp",
       title: "Inside Store"
     },
 
  {
       id: 3,
-      url: "/public/img3.webp",
+      url: "/img3.webp",
       title: "Customer Area"
     },
     {
       id: 5,
-      url: "/public/img5.webp",
+      url: "/img5.webp",
       title: "other view"
     },
     {
       id: 6,
-      url: "/public/img6.webp",
+      url: "/img6.webp",
       title: "other view"
     }
     
