@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { shopData } from '../data';
-import { Footer, ProductCard, SectionTitle } from '../components';
+import { Footer, ProductCard, SectionTitle, Seo } from '../components';
 
 const Products = () => {
   const [selectedCompany, setSelectedCompany] = useState('');
@@ -49,6 +49,11 @@ const Products = () => {
   return (
     <div className='min-h-screen bg-dark pt-24'>
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <Seo
+          title='Product Catalog | Matel Auto Center'
+          description='Browse bike parts by company and model at Matel Auto Center. Filter live to find matching parts for your 2-wheeler.'
+          keywords='bike parts catalog, product catalog, Matel Auto Center, 2 wheeler parts, bike spare parts'
+        />
         <SectionTitle
           title='Product Catalog'
           subtitle='First choose a bike company, then a model, and then see the matching parts'

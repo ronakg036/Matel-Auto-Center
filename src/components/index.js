@@ -10,4 +10,5 @@ export { Footer } from './Footer';
 export { Button } from './Button';
 export { SectionTitle } from './SectionTitle';
 export { ProductCard } from './ProductCard';
+export { Seo } from './Seo';
 export { ScrollToTop } from './ScrollToTop';

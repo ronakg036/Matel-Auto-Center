@@ -30,6 +30,10 @@ const Gallery = () => {
                 <img
                   src={img.url}
                   alt={img.title}
+                  loading='lazy'
+                  decoding='async'
+                  width='800'
+                  height='640'
                   className="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500"
                 />
 

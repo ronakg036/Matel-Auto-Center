@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { shopData } from '../data';
+import { Seo } from '../components';
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -16,6 +17,11 @@ const ProductDetail = () => {
   return (
     <div className='min-h-screen bg-dark pt-28 pb-16 px-4 sm:px-6 lg:px-8'>
       <div className='max-w-5xl mx-auto'>
+        <Seo
+          title={`${product.name} | Matel Auto Center`}
+          description={`${product.name} by ${product.company}. Check fitment details, product images, and matching bike models at Matel Auto Center.`}
+          keywords={`${product.name}, ${product.company}, bike parts, Matel Auto Center`}
+        />
         <div className='glass-panel rounded-3xl p-6 md:p-10'>
           <div className='flex flex-col lg:flex-row gap-8 lg:items-center'>
             <div className='flex-shrink-0 w-full lg:w-[22rem]'>
@@ -24,6 +30,8 @@ const ProductDetail = () => {
                   <img
                     src={productImages[selectedImageIndex]}
                     alt={product.name}
+                    loading='eager'
+                    decoding='async'
                     className='h-full w-full object-cover'
                   />
                 ) : (
@@ -44,7 +52,13 @@ const ProductDetail = () => {
                           : 'border-white/10 opacity-80 hover:opacity-100'
                       }`}
                     >
-                      <img src={image} alt={`${product.name} ${index + 1}`} className='h-full w-full object-cover' />
+                      <img
+                        src={image}
+                        alt={`${product.name} ${index + 1}`}
+                        loading='lazy'
+                        decoding='async'
+                        className='h-full w-full object-cover'
+                      />
                     </button>
                   ))}
                 </div>

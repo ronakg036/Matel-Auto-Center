@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { shopData } from '../data';
-import { Hero, Categories, About, Services, Testimonials, Contact, Footer, SectionTitle } from '../components';
+import { Hero, Categories, About, Services, Testimonials, Contact, Footer, SectionTitle, Seo } from '../components';
 import Gallery from '../components/Gallery';
 
 const Home = () => {
@@ -38,6 +38,11 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-dark">
+      <Seo
+        title='Matel Auto Center | 2-Wheeler Auto Parts in Shapar, Gujarat'
+        description='Matel Auto Center is a trusted 2-wheeler auto parts shop in Shapar, Gujarat, offering genuine products, fair prices, and practical guidance.'
+        keywords='2 wheeler parts, bike spare parts, auto parts shop, Matel Auto Center, Shapar Gujarat, Hero parts, Honda parts'
+      />
       <Hero />
 
 

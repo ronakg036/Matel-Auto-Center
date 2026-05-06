@@ -1,7 +1,5 @@
 import { motion } from 'framer-motion';
-import { Button } from './Button';
 import { Link } from 'react-router-dom';
-import { HashLink } from 'react-router-hash-link';
 
 export const Hero = () => {
   const containerVariants = {
@@ -31,8 +29,8 @@ export const Hero = () => {
     >
       {/* Animated Background */}
       <div className='absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(234,88,12,0.16),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(245,158,11,0.14),transparent_28%),linear-gradient(180deg,rgba(11,18,32,0.98),rgba(17,24,39,0.94))]'>
-        <div className='absolute top-16 left-16 h-72 w-72 rounded-full bg-primary/10 blur-3xl animate-pulse'></div>
-        <div className='absolute bottom-10 right-10 h-96 w-96 rounded-full bg-secondary/10 blur-3xl animate-pulse' style={{ animationDelay: '1s' }}></div>
+        <div className='absolute top-16 left-16 h-72 w-72 rounded-full bg-primary/10 blur-3xl'></div>
+        <div className='absolute bottom-10 right-10 h-96 w-96 rounded-full bg-secondary/10 blur-3xl'></div>
         <div className='absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:42px_42px] opacity-20' />
       </div>
 
@@ -75,16 +73,20 @@ export const Hero = () => {
           variants={itemVariants}
           className='flex flex-col sm:flex-row gap-4 justify-center items-center'
         >
-          <Link to='/products'>
-            <Button size='lg' className='shadow-panel'>
-              Browse Parts
-            </Button>
+          <Link
+            to='/products'
+            className='inline-flex items-center justify-center rounded-lg px-8 py-4 text-lg font-semibold text-white bg-primary shadow-panel transition-all duration-300 hover:bg-orange-700 hover:shadow-glow transform hover:-translate-y-0.5 active:scale-95'
+          >
+            Browse Parts
           </Link>
-          
-          <HashLink smooth to="/#contact">
-            <Button variant="outline" size='lg'>Visit Shop</Button>
-        </HashLink>
-        
+
+          <Link
+            to='/contact'
+            className='inline-flex items-center justify-center rounded-lg border-2 border-primary px-8 py-4 text-lg font-semibold text-primary transition-all duration-300 hover:bg-primary hover:text-white'
+          >
+            Visit Shop
+          </Link>
+
         </motion.div>
 
         {/* Stats */}
@@ -109,8 +111,6 @@ export const Hero = () => {
 
       {/* Scroll Indicator */}
       <motion.div
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
         className='absolute bottom-0 left-1/2 transform -translate-x-1/2'
       >
         <p className='text-slate-400 text-sm mb-2'>Scroll to explore</p>

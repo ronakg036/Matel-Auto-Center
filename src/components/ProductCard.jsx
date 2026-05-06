@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 
 export const ProductCard = ({ product }) => {
   const bikeModels = product.bikeModels || [];
+  const firstImage = product.images?.[0];
 
   return (
     <motion.div
@@ -14,7 +15,17 @@ export const ProductCard = ({ product }) => {
       className='glass-panel rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-panel'
     >
       <div className='bg-gradient-to-br from-primary/15 via-white/5 to-secondary/15 h-48 flex items-center justify-center text-6xl'>
-        <img src={product.images[0]} alt={product.name} className='max-h-full max-w-full object-contain' />
+        {firstImage ? (
+          <img
+            src={firstImage}
+            alt={product.name}
+            loading='lazy'
+            decoding='async'
+            className='max-h-full max-w-full object-contain'
+          />
+        ) : (
+          <div className='text-7xl'>{product.image || '🛠️'}</div>
+        )}
       </div>
 
       <div className='p-6'>
