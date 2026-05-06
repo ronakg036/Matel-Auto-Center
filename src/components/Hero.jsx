@@ -40,7 +40,7 @@ export const Hero = () => {
         variants={containerVariants}
         initial='hidden'
         animate='visible'
-        className='relative z-10 text-center px-4 max-w-4xl mx-auto'
+        className='relative z-10 text-center px-4 max-w-4xl mx-auto pb-10'
       >
         <motion.div variants={itemVariants} className='mb-6'>
           <span className='text-4xl md:text-4xl font-bold text-white mb-6 leading-tight'>Matel Auto Center</span>
@@ -91,7 +91,7 @@ export const Hero = () => {
             <p className='text-gray-400'>Years Experience</p>
           </div>
           <div>
-            <p className='text-3xl md:text-4xl font-bold text-secondary'>7</p>
+            <p className='text-3xl md:text-4xl font-bold text-secondary'>50+</p>
             <p className='text-gray-400'>Bike Brands</p>
           </div>
           <div>
@@ -105,7 +105,7 @@ export const Hero = () => {
       <motion.div
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
-        className='absolute bottom-8 left-1/2 transform -translate-x-1/2'
+        className='absolute bottom-0 left-1/2 transform -translate-x-1/2'
       >
         <p className='text-gray-400 text-sm mb-2'>Scroll to explore</p>
         <div className='text-primary text-2xl'>↓</div>

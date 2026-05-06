@@ -11,7 +11,39 @@ export const shopData = {
       'Opposite Gondal District Bank, Darshnpark Society, Shapar, Gujarat 360024',
     hours:
       'Mon - Sat: 9:00 AM - 9:00 PM\nSunday: 9:00 AM - 2:00 PM',
+    
   },
+
+  shopImgs: [
+    {
+      id: 1,
+      url:"/public/img1.webp",
+      title: "Shop Front View"
+    },
+    {
+      id: 2,
+      url: "/public/img2.webp",
+      title: "Inside Store"
+    },
+
+ {
+      id: 3,
+      url: "/public/img3.webp",
+      title: "Customer Area"
+    },
+    {
+      id: 5,
+      url: "/public/img5.webp",
+      title: "other view"
+    },
+    {
+      id: 6,
+      url: "/public/img6.webp",
+      title: "other view"
+    }
+    
+  ],
+
 
 // 🔥 Bike Companies + Models
 bikeData : {

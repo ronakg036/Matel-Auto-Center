@@ -27,7 +27,7 @@ export const Contact = () => {
   };
 
   const handleVisit = () => {
-    const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(shopData.shop.address)}`;
+    const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent("Matel Auto Center Shapar")}`;
     window.open(mapsUrl, '_blank');
   };
 

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { shopData } from '../data';
 import { Hero, Categories, About, Services, Testimonials, Contact, Footer, SectionTitle } from '../components';
+import Gallery from '../components/Gallery';
 
 const Home = () => {
   // Get featured products (first 4 unique products)
@@ -106,6 +107,8 @@ const Home = () => {
           </motion.div>
         </div>
       </section>
+
+      <Gallery />
 
       <About />
       <Services />
