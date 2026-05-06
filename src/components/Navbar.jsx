@@ -41,18 +41,21 @@ export const Navbar = () => {
     <motion.nav
       initial={{ y: -80 }}
       animate={{ y: 0 }}
-      className="fixed w-full top-0 z-50 bg-dark/95 backdrop-blur-md border-b border-primary/20"
+      className="fixed w-full top-0 z-50 border-b border-white/10 bg-dark/75 backdrop-blur-xl"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div className="flex items-center justify-between h-16 sm:h-20">
 
           {/* 🔥 Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <span className="text-xl sm:text-2xl font-bold text-primary whitespace-nowrap">
-              ⚙️ MATEL
+          <Link to="/" className="flex items-center gap-3 rounded-2xl border border-white/8 bg-white/5 px-3 py-2 backdrop-blur-md">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-secondary text-sm font-black text-white shadow-panel">
+              ⚙️
             </span>
-            <span className="hidden sm:block text-gray-400 text-sm">
+            <span className="text-xl sm:text-2xl font-extrabold tracking-wide text-white whitespace-nowrap">
+              MATEL
+            </span>
+            <span className="hidden sm:block text-slate-300 text-sm font-medium">
               Auto Center
             </span>
           </Link>
@@ -63,7 +66,7 @@ export const Navbar = () => {
               <button
                 key={link.name}
                 onClick={() => handleNavigation(link)}
-                className="px-3 lg:px-4 py-2 rounded-lg text-sm lg:text-base text-gray-300 hover:text-primary hover:bg-primary/10 transition"
+                className="px-3 lg:px-4 py-2 rounded-xl text-sm lg:text-base text-slate-300 hover:text-white hover:bg-white/8 transition border border-transparent hover:border-white/10"
               >
                 {link.name}
               </button>
@@ -99,7 +102,7 @@ export const Navbar = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="md:hidden bg-dark-light border-t border-primary/20"
+            className="md:hidden glass-panel border-t border-white/10"
           >
             <div className="flex flex-col px-4 py-4 gap-2">
 
@@ -107,7 +110,7 @@ export const Navbar = () => {
                 <button
                   key={link.name}
                   onClick={() => handleNavigation(link)}
-                  className="w-full text-left py-3 px-4 rounded-lg text-gray-300 hover:text-primary hover:bg-primary/10 transition"
+                  className="w-full text-left py-3 px-4 rounded-xl text-slate-300 hover:text-white hover:bg-white/8 transition"
                 >
                   {link.name}
                 </button>

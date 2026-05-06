@@ -42,7 +42,7 @@ const Home = () => {
 
 
       {/* Featured Products Section */}
-      <section id="featured" className="py-20 px-4 sm:px-6 lg:px-8 bg-dark">
+      <section id="featured" className="page-section py-20 px-4 sm:px-6 lg:px-8 bg-dark">
         <div className="max-w-7xl mx-auto">
           <SectionTitle
             title="Featured Products"
@@ -59,7 +59,7 @@ const Home = () => {
           >
             {featuredProducts.map((product) => (
               <motion.div key={product.id} variants={itemVariants}>
-                <div className="bg-dark-light border border-primary/20 rounded-lg p-6 hover:border-primary/50 transition-all duration-300 hover:shadow-lg hover:shadow-primary/20">
+                <div className="glass-panel rounded-3xl p-6 transition-all duration-300 hover:border-primary/40">
                   {/* Product Image/Icon */}
                   <div className="text-5xl mb-4">{product.image}</div>
                   
@@ -72,13 +72,13 @@ const Home = () => {
                   <p className="text-sm text-primary mb-3">{product.category}</p>
                   
                   {/* Description */}
-                  <p className="text-gray-400 text-sm mb-4">
+                  <p className="text-slate-300 text-sm mb-4 leading-relaxed">
                     {product.description.substring(0, 50)}...
                   </p>
                   
                   {/* Company Badge */}
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-secondary bg-secondary/10 px-2 py-1 rounded">
+                    <span className="text-xs font-semibold text-secondary bg-secondary/10 px-2 py-1 rounded-full border border-secondary/20">
                       {product.company}
                     </span>
                     <span className="text-lg font-bold text-secondary">
@@ -100,7 +100,7 @@ const Home = () => {
           >
             <Link
               to="/products"
-              className="px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-primary/50 transform hover:scale-105 active:scale-95"
+              className="px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-full transition-all duration-300 shadow-panel hover:shadow-glow transform hover:-translate-y-0.5 active:scale-95"
             >
               Browse Full Catalog →
             </Link>

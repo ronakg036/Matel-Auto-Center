@@ -1,39 +1,63 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* Custom Animations */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: clip;
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.app-shell::before,
+.app-shell::after {
+  content: '';
+  position: fixed;
+  inset: auto;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 999px;
+  filter: blur(80px);
+  opacity: 0.45;
 }
 
-/* Smooth scroll behavior */
-html {
-  scroll-behavior: smooth;
+.app-shell::before {
+  top: 5rem;
+  left: -4rem;
+  width: 18rem;
+  height: 18rem;
+  background: rgba(234, 88, 12, 0.18);
 }
 
-/* Custom styles */
-body {
-  @apply bg-dark text-white;
+.app-shell::after {
+  right: -3rem;
+  top: 30vh;
+  width: 20rem;
+  height: 20rem;
+  background: rgba(245, 158, 11, 0.14);
 }
 
-/* Line clamp utilities for better text truncation */
+.page-section {
+  position: relative;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(17, 24, 39, 0.96), rgba(22, 32, 51, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 40px rgba(3, 7, 18, 0.35);
+  backdrop-filter: blur(18px);
+}
+
+.section-accent {
+  position: relative;
+}
+
+.section-accent::after {
+  content: '';
+  display: block;
+  width: 4.5rem;
+  height: 0.25rem;
+  margin: 1.25rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ea580c, #f59e0b);
+}
+
 .line-clamp-1 {
   overflow: hidden;
   display: -webkit-box;

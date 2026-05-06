@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Button } from './Button';
+import { Link } from 'react-router-dom';
 
 export const ProductCard = ({ product }) => {
   const bikeModels = product.bikeModels || [];
@@ -11,21 +11,21 @@ export const ProductCard = ({ product }) => {
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
       whileHover={{ y: -10 }}
-      className='bg-dark-light rounded-lg overflow-hidden shadow-xl hover:shadow-glow transition-all duration-300'
+      className='glass-panel rounded-3xl overflow-hidden transition-all duration-300 hover:shadow-panel'
     >
-      <div className='bg-gradient-to-br from-primary/20 to-secondary/20 h-48 flex items-center justify-center text-6xl'>
-        {product.image}
+      <div className='bg-gradient-to-br from-primary/15 via-white/5 to-secondary/15 h-48 flex items-center justify-center text-6xl'>
+        <img src={product.images[0]} alt={product.name} className='max-h-full max-w-full object-contain' />
       </div>
 
       <div className='p-6'>
         <p className='text-primary text-sm font-semibold mb-2'>{product.category}</p>
         <h3 className='text-xl font-bold text-white mb-2 line-clamp-2'>{product.name}</h3>
-        <p className='text-gray-300 text-sm mb-4 line-clamp-2'>{product.description.substring(0, 50)}...</p>
+        <p className='text-slate-300 text-sm mb-4 line-clamp-2'>{product.description.substring(0, 50)}...</p>
 
         {bikeModels.length > 0 && (
           <div className='mb-4'>
-            <p className='text-xs uppercase tracking-wide text-gray-400 mb-1'>Bike Models</p>
-            <p className='text-sm text-gray-300'>{bikeModels.join(', ')}</p>
+            <p className='text-xs uppercase tracking-wide text-slate-400 mb-1'>Bike Models</p>
+            <p className='text-sm text-slate-300'>{bikeModels.join(', ')}</p>
           </div>
         )}
 
@@ -35,9 +35,12 @@ export const ProductCard = ({ product }) => {
           </div>
         </div>
 
-        <Button variant='primary' size='md' className='w-full'>
-          Check Availability
-        </Button>
+        <Link
+          to={`/product/${product.id}`}
+          className='inline-flex w-full items-center justify-center rounded-lg bg-primary px-6 py-3 text-base font-semibold text-white shadow-lg transition-all duration-300 hover:bg-orange-700 hover:shadow-glow'
+        >
+          View Details
+        </Link>
       </div>
     </motion.div>
   );

@@ -7,10 +7,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#ff6b35',
-        secondary: '#f7931e',
-        dark: '#1a1a1a',
-        'dark-light': '#2a2a2a',
+        primary: '#ea580c',
+        secondary: '#f59e0b',
+        dark: '#0b1220',
+        'dark-light': '#111827',
+        surface: '#162033',
       },
       animation: {
         fadeIn: 'fadeIn 0.6s ease-in',
@@ -28,7 +29,8 @@ export default {
         },
       },
       boxShadow: {
-        'glow': '0 0 20px rgba(255, 107, 53, 0.3)',
+        glow: '0 0 24px rgba(234, 88, 12, 0.32)',
+        panel: '0 18px 40px rgba(3, 7, 18, 0.35)',
       },
     },
   },

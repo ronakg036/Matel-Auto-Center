@@ -1,62 +1,98 @@
-import { useParams } from 'react-router-dom';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useParams, Link } from 'react-router-dom';
 import { shopData } from '../data';
 
 const ProductDetail = () => {
   const { id } = useParams();
-  const product = shopData.products.find(p => p.id === Number(id));
+  const product = shopData.products.find((p) => p.id === Number(id));
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
-  const [index, setIndex] = useState(0);
+  const fittingModels = useMemo(() => product?.fitFor || [], [product]);
 
   if (!product) return <p>Not found</p>;
 
+  const productImages = product.images || [];
+
   return (
-    <div className="min-h-screen bg-gray-950 text-white p-6 mt-20">
+    <div className='min-h-screen bg-dark pt-28 pb-16 px-4 sm:px-6 lg:px-8'>
+      <div className='max-w-5xl mx-auto'>
+        <div className='glass-panel rounded-3xl p-6 md:p-10'>
+          <div className='flex flex-col lg:flex-row gap-8 lg:items-center'>
+            <div className='flex-shrink-0 w-full lg:w-[22rem]'>
+              <div className='flex h-72 w-full items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-primary/15 via-white/5 to-secondary/15 ring-1 ring-white/10'>
+                {productImages[selectedImageIndex] ? (
+                  <img
+                    src={productImages[selectedImageIndex]}
+                    alt={product.name}
+                    className='h-full w-full object-cover'
+                  />
+                ) : (
+                  <div className='text-8xl'>{product.image}</div>
+                )}
+              </div>
 
-      <div className="max-w-4xl mx-auto">
+              {productImages.length > 1 && (
+                <div className='mt-4 flex gap-3 overflow-x-auto pb-1'>
+                  {productImages.map((image, index) => (
+                    <button
+                      key={image}
+                      type='button'
+                      onClick={() => setSelectedImageIndex(index)}
+                      className={`h-20 w-20 flex-shrink-0 overflow-hidden rounded-2xl border transition-all ${
+                        selectedImageIndex === index
+                          ? 'border-primary shadow-panel'
+                          : 'border-white/10 opacity-80 hover:opacity-100'
+                      }`}
+                    >
+                      <img src={image} alt={`${product.name} ${index + 1}`} className='h-full w-full object-cover' />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
 
-        {/* Image Slider */}
-        <div className="mb-6 flex flex-col items-center">
-          <img
-            src={product.images[index]}
-            className="w-80 h-80 object-cover rounded"
-          />
+            <div className='flex-1'>
+              <div className='inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary mb-4'>
+                Product Details
+              </div>
+              <h1 className='text-4xl md:text-5xl font-black text-white mb-3'>
+                {product.name}
+              </h1>
+              <p className='text-slate-300 text-lg mb-5'>{product.company}</p>
+              <p className='text-3xl font-bold text-secondary mb-6'>₹{product.price}</p>
 
-          <div className="flex gap-2 mt-2">
-            {product.images.map((img, i) => (
-              <img
-                key={i}
-                src={img}
-                onClick={() => setIndex(i)}
-                className={`w-20 h-20 object-cover cursor-pointer ${
-                  index === i ? 'border-2 border-orange-500' : ''
-                }`}
-              />
-            ))}
+              <p className='text-slate-300 leading-relaxed mb-6'>
+                {product.description}
+              </p>
+
+              <div className='flex flex-wrap gap-2 mb-8'>
+                {fittingModels.map((bikeModel) => (
+                  <span
+                    key={bikeModel}
+                    className='rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-slate-300'
+                  >
+                    {bikeModel}
+                  </span>
+                ))}
+              </div>
+
+              <div className='flex flex-wrap gap-3'>
+                <Link
+                  to='/products'
+                  className='rounded-full bg-white/5 border border-white/10 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10'
+                >
+                  Back to Catalog
+                </Link>
+                <Link
+                  to='/contact'
+                  className='rounded-full bg-gradient-to-r from-primary to-secondary px-6 py-3 font-semibold text-white shadow-panel'
+                >
+                  Check at Shop
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
-
-        {/* Info */}
-        <h1 className="text-3xl font-bold mb-2">{product.name}</h1>
-        <p className="text-gray-400">{product.company}</p>
-        <p className="text-orange-400 text-2xl font-bold mb-4">
-          ₹{product.price}
-        </p>
-
-        <p className="mb-4">{product.description}</p>
-
-        {/* Fit For */}
-        <div>
-          <h3 className="font-semibold mb-2">Fits For:</h3>
-          <div className="flex flex-wrap gap-2">
-            {product.fitFor.map((b, i) => (
-              <span key={i} className="bg-gray-800 px-3 py-1 rounded">
-                {b}
-              </span>
-            ))}
-          </div>
-        </div>
-
       </div>
     </div>
   );

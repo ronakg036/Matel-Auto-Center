@@ -19,19 +19,19 @@ export const Footer = () => {
   };
 
   return (
-    <footer className='bg-dark-light border-t border-primary/20'>
+    <footer className='bg-dark-light/70 border-t border-white/10'>
       {/* Main Footer */}
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16'>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8'
+          className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8'
         >
           {/* Brand Info */}
-          <div>
-            <h3 className='text-2xl font-bold text-primary mb-4'>⚙️ MATEL</h3>
-            <p className='text-gray-400 text-sm leading-relaxed'>
+          <div className='glass-panel rounded-3xl p-6'>
+            <h3 className='text-2xl font-bold text-white mb-4'>⚙️ MATEL</h3>
+            <p className='text-slate-300 text-sm leading-relaxed'>
               {shopData.shop.description}
             </p>
             <div className='mt-4 flex gap-3'>
@@ -40,7 +40,7 @@ export const Footer = () => {
                   key={index}
                   href='#'
                   whileHover={{ scale: 1.2 }}
-                  className='w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all'
+                  className='w-10 h-10 rounded-full flex items-center justify-center text-primary bg-white/5 border border-white/8 hover:bg-primary hover:text-white transition-all'
                 >
                   {icon}
                 </motion.a>
@@ -50,14 +50,14 @@ export const Footer = () => {
 
           {/* Links Sections */}
           {Object.entries(footerLinks).map(([section, links]) => (
-            <div key={section}>
+            <div key={section} className='glass-panel rounded-3xl p-6'>
               <h4 className='text-white font-semibold mb-4'>{section}</h4>
               <ul className='space-y-2'>
                 {links.map((link, index) => (
                   <li key={index}>
                     <a
                       href={link.href}
-                      className='text-gray-400 hover:text-primary transition-colors text-sm'
+                      className='text-slate-300 hover:text-primary transition-colors text-sm'
                     >
                       {link.name}
                     </a>
@@ -70,7 +70,7 @@ export const Footer = () => {
       </div>
 
       {/* Bottom Footer */}
-      <div className='border-t border-primary/10 bg-dark'>
+      <div className='border-t border-white/10 bg-dark/90'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8'>
           <motion.div
             initial={{ opacity: 0 }}
@@ -78,17 +78,17 @@ export const Footer = () => {
             viewport={{ once: true }}
             className='flex flex-col md:flex-row justify-between items-center gap-4'
           >
-            <p className='text-gray-400 text-sm'>
+            <p className='text-slate-400 text-sm'>
               © {currentYear} {shopData.shop.name}. All rights reserved.
             </p>
             <div className='flex gap-6'>
-              <a href='#' className='text-gray-400 hover:text-primary text-sm transition-colors'>
+              <a href='#' className='text-slate-400 hover:text-primary text-sm transition-colors'>
                 Privacy Policy
               </a>
-              <a href='#' className='text-gray-400 hover:text-primary text-sm transition-colors'>
+              <a href='#' className='text-slate-400 hover:text-primary text-sm transition-colors'>
                 Terms of Service
               </a>
-              <a href='#' className='text-gray-400 hover:text-primary text-sm transition-colors'>
+              <a href='#' className='text-slate-400 hover:text-primary text-sm transition-colors'>
                 Cookies
               </a>
             </div>

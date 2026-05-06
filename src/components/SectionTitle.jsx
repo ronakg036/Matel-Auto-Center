@@ -15,11 +15,16 @@ export const SectionTitle = ({ title, subtitle, align = 'center' }) => {
       transition={{ duration: 0.6 }}
       className={alignClass[align]}
     >
-      <h2 className='text-4xl md:text-5xl font-bold text-white mb-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent'>
+      <div className={`mb-4 ${align === 'center' ? 'flex justify-center' : ''}`}>
+        <span className='inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/5 px-4 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-primary/90'>
+          MATEL AUTO CENTER
+        </span>
+      </div>
+      <h2 className='section-accent text-4xl md:text-5xl font-bold text-white mb-4 bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent'>
         {title}
       </h2>
       {subtitle && (
-        <p className='text-gray-300 text-lg md:text-xl max-w-2xl mx-auto'>
+        <p className='text-slate-300 text-base md:text-lg max-w-2xl mx-auto leading-relaxed'>
           {subtitle}
         </p>
       )}
