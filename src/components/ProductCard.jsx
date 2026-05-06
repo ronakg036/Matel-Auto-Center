@@ -29,7 +29,7 @@ export const ProductCard = ({ product }) => {
       </div>
 
       <div className='p-6'>
-        <p className='text-primary text-sm font-semibold mb-2'>{product.category}</p>
+        <p className='text-primary text-sm font-semibold mb-2'>{product.company}</p>
         <h3 className='text-xl font-bold text-white mb-2 line-clamp-2'>{product.name}</h3>
         <p className='text-slate-300 text-sm mb-4 line-clamp-2'>{product.description.substring(0, 50)}...</p>
 
